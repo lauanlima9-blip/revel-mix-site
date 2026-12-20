@@ -1,4 +1,8 @@
-export const API=process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL;
+if (process.env.NODE_ENV === 'production' && !configuredApiUrl) {
+  throw new Error('NEXT_PUBLIC_API_URL precisa estar configurada no build de produção.');
+}
+export const API = configuredApiUrl || 'http://localhost:4000/api';
 const SERVER_API=process.env.INTERNAL_API_URL || API;
 
 const fallbackServices=[

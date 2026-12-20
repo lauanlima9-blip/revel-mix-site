@@ -1,2 +1,149 @@
 @tailwind base;@tailwind components;@tailwind utilities;
 :root{color-scheme:dark}html{scroll-behavior:smooth}body{background:#080808;color:#f5f5f5}.glass{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px)}.gold-text{background:linear-gradient(120deg,#f7e4aa,#b88931);-webkit-background-clip:text;color:transparent}.section{padding:6rem 1.25rem}.container-site{max-width:1200px;margin:auto}.input{width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#111;padding:.9rem 1rem;outline:none}.input:focus{border-color:#C7A557}.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;padding:.85rem 1.25rem;font-weight:700;transition:.25s}.btn-gold{background:#C7A557;color:#080808}.btn-gold:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn-ghost{border:1px solid rgba(255,255,255,.2)}
+
+/* Galeria de projetos */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #e6c778;
+  outline-offset: 4px;
+}
+.gallery-filter {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 999px;
+  padding: .72rem 1.1rem;
+  color: #c4c4c4;
+  font-size: .875rem;
+  font-weight: 650;
+  transition: color .22s ease-out, background-color .22s ease-out, border-color .22s ease-out, transform .22s ease-out;
+}
+.gallery-filter:hover { border-color: rgba(199,165,87,.7); color: #fff; }
+.gallery-filter-active { border-color: #c7a557; background: #c7a557; color: #090909; }
+.gallery-filter-active:hover { color: #090909; }
+.gallery-card { min-width: 0; }
+.gallery-card-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 1.15rem;
+  background: #151515;
+  text-align: left;
+  box-shadow: 0 12px 34px rgba(0,0,0,.18);
+}
+.gallery-image-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #202020;
+}
+.gallery-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .35s ease-out, transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.gallery-image-frame.is-loaded .gallery-card-image { opacity: 1; }
+.gallery-card:hover .gallery-card-image, .gallery-card-button:focus-visible .gallery-card-image { transform: scale(1.03); }
+.gallery-skeleton {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(105deg, #171717 25%, #292929 42%, #171717 62%);
+  background-size: 200% 100%;
+  animation: gallery-shimmer 1.5s linear infinite;
+}
+@keyframes gallery-shimmer { to { background-position-x: -200%; } }
+.gallery-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 28%, rgba(0,0,0,.12) 48%, rgba(0,0,0,.82) 100%);
+  opacity: .82;
+  transition: opacity .3s ease-out;
+}
+.gallery-card:hover .gallery-card-overlay, .gallery-card-button:focus-visible .gallery-card-overlay { opacity: 1; }
+.gallery-card-caption {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.gallery-card-category { display: block; color: #e7c979; font-size: .67rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.gallery-card-title { display: block; margin-top: .25rem; color: white; font-size: .92rem; font-weight: 650; }
+.gallery-card-action { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .35rem; color: rgba(255,255,255,.88); font-size: .72rem; font-weight: 650; opacity: .82; }
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 1rem;
+  background: rgba(0,0,0,.94);
+  backdrop-filter: blur(12px);
+}
+.gallery-lightbox-panel { display: flex; width: min(100%, 1180px); max-height: calc(100dvh - 2rem); flex-direction: column; }
+.gallery-lightbox-toolbar, .gallery-lightbox-caption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: white; }
+.gallery-back-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .55rem;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  padding: .55rem .95rem;
+  background: rgba(20,20,20,.76);
+  color: white;
+  font-size: .875rem;
+  font-weight: 650;
+  transition: background .2s ease-out, border-color .2s ease-out, transform .2s ease-out;
+}
+.gallery-back-button:hover { border-color: #c7a557; background: rgba(199,165,87,.2); }
+.gallery-back-button:active { transform: scale(.98); }
+.gallery-back-button:focus-visible { outline: 2px solid #e6c778; outline-offset: 4px; }
+.gallery-lightbox-toolbar { padding: .25rem 0 .8rem; }
+.gallery-lightbox-counter { color: #d4d4d4; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.gallery-icon-button {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 999px;
+  background: rgba(20,20,20,.76);
+  color: white;
+  transition: background .2s ease-out, border-color .2s ease-out;
+}
+.gallery-icon-button:hover { border-color: #c7a557; background: rgba(199,165,87,.2); }
+.gallery-lightbox-stage { position: relative; display: grid; min-height: 180px; flex: 1; place-items: center; overflow: hidden; }
+.gallery-lightbox-image { display: block; width: 100%; max-height: min(72dvh, 820px); object-fit: contain; }
+.gallery-nav-button { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); }
+.gallery-nav-previous { left: .8rem; }
+.gallery-nav-next { right: .8rem; }
+.gallery-lightbox-caption { padding: .9rem 0 .2rem; }
+@media (max-width: 640px) {
+  .gallery-filter { min-height: 40px; padding: .62rem .9rem; font-size: .8rem; }
+  .gallery-lightbox { padding: .65rem; }
+  .gallery-lightbox-panel { max-height: calc(100dvh - 1.3rem); }
+  .gallery-lightbox-image { max-height: 68dvh; }
+  .gallery-nav-previous { left: .35rem; }
+  .gallery-nav-next { right: .35rem; }
+  .gallery-icon-button { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-skeleton { animation: none; }
+  .gallery-card-image, .gallery-filter, .gallery-card-overlay { transition: none; }
+}
